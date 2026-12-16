@@ -1,0 +1,1539 @@
+/* ==========================================================================
+   Dr. Sumaiya & Mo. Faiz — Ruksati Ceremony · 14 January 2027 · Bharuch
+   Editorial Art Direction & ScrollCraft Stylesheet
+   ========================================================================== */
+
+:root {
+  /* Midnight-plum neutral ramp, antique gold & damask rose accent */
+  --bg: #120926;
+  --bg-raised: #1a0f33;
+  --bg-surface: #221442;
+
+  --ink-primary: #f7efe0;
+  --ink-secondary: #d7c9b3;
+  --ink-muted: #9f8fb3;
+
+  --gold: #e6c67a;
+  --gold-bright: #f0d799;
+  --gold-deep: #c59b49;
+
+  --rose: #c83e6b;
+  --rose-deep: #9e2b52;
+  --rose-shadow: #6b1a36;
+
+  --hairline: rgba(230, 198, 122, 0.22);
+  --hairline-quiet: rgba(247, 239, 224, 0.12);
+
+  /* Local typography */
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-arabic: "Amiri", serif;
+  --font-script: "Pinyon Script", cursive;
+
+  /* 4px spacing scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-20: 80px;
+  --s-24: 96px;
+  --s-30: 120px;
+
+  /* Motion & ScrollCraft defaults */
+  --ease-ceremony: cubic-bezier(0.22, 1, 0.36, 1);
+  --scroll-p: 0;
+  --hero-p: 0;
+  --pin-p: 0;
+  --act-p: 0;
+}
+
+/* ==========================================================================
+   Base Reset & Editorial Defaults
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--bg);
+  color: var(--ink-primary);
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.4vw, 20px);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.is-gated {
+  overflow: hidden;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dt,
+dd,
+ul,
+ol {
+  margin: 0;
+}
+
+button,
+a {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background-color: rgba(158, 43, 82, 0.56);
+  color: var(--ink-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Ambient Upper-Sky Starlight Canvas
+   ========================================================================== */
+
+.starlight {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ScrollCraft 2px antique-gold global chapter thread */
+.scroll-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 50;
+  pointer-events: none;
+  background-color: var(--gold);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-p, 0));
+  will-change: transform;
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+}
+
+body.is-gated .scroll-rail {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   Prologue: Carved Mughal Jaali Gate
+   ========================================================================== */
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: var(--bg);
+  overflow: hidden;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+body.is-opening .gate {
+  background-color: transparent;
+}
+
+body.is-open .gate {
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.gate-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+}
+
+.door {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-raised);
+  backface-visibility: hidden;
+  will-change: transform;
+  transition: transform 1.35s var(--ease-ceremony);
+}
+
+.door-left {
+  transform-origin: left center;
+}
+
+.door-right {
+  transform-origin: right center;
+}
+
+.door img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.door-left img {
+  object-position: right center;
+}
+
+.door-right img {
+  object-position: left center;
+}
+
+/* Subtle architectural seam shadow along the door centerline */
+.door-left::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 24px;
+  background: linear-gradient(to left, rgba(8, 3, 18, 0.52), transparent);
+  pointer-events: none;
+}
+
+.door-right::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 24px;
+  background: linear-gradient(to right, rgba(8, 3, 18, 0.52), transparent);
+  pointer-events: none;
+}
+
+body.is-opening .door-left,
+body.is-open .door-left {
+  transform: rotateY(-86deg);
+}
+
+body.is-opening .door-right,
+body.is-open .door-right {
+  transform: rotateY(86deg);
+}
+
+.gate-center {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-6);
+  padding: var(--s-8) var(--s-6);
+  text-align: center;
+  background: radial-gradient(
+    ellipse 340px 380px at 50% 50%,
+    rgba(18, 9, 38, 0.84) 0%,
+    rgba(18, 9, 38, 0.52) 56%,
+    rgba(18, 9, 38, 0) 100%
+  );
+  transition: opacity 0.45s var(--ease-ceremony);
+}
+
+body.is-opening .gate-center,
+body.is-open .gate-center {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gate-bismillah {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  letter-spacing: 0;
+  font-size: clamp(1.375rem, 3vw, 1.75rem);
+  font-weight: 400;
+  line-height: 2.1;
+  color: var(--ink-primary);
+}
+
+.seal-btn {
+  display: grid;
+  justify-items: center;
+  row-gap: var(--s-4);
+  padding: var(--s-2);
+  min-width: 48px;
+  min-height: 48px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--ink-primary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.seal-ring {
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: center;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  border: 1px solid rgba(230, 198, 122, 0.44);
+  transition: border-color 0.3s ease;
+}
+
+.seal-medallion {
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle at 34% 28%,
+    #b63561 0%,
+    var(--rose-deep) 58%,
+    var(--rose-shadow) 100%
+  );
+  border: 1.5px solid var(--gold);
+  box-shadow:
+    inset 0 0 0 5px rgba(18, 9, 38, 0.3),
+    inset 0 0 0 6px rgba(230, 198, 122, 0.48),
+    0 12px 28px rgba(8, 3, 18, 0.56);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.seal-mono {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 2.75rem;
+  line-height: 1;
+  color: var(--ink-primary);
+  padding-top: var(--s-1);
+}
+
+.seal-cta {
+  grid-area: 2 / 1;
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-primary);
+  letter-spacing: 0.01em;
+  transition: color 0.25s ease;
+}
+
+.seal-btn:hover .seal-ring,
+.seal-btn:focus-visible .seal-ring {
+  border-color: var(--gold);
+}
+
+.seal-btn:hover .seal-medallion,
+.seal-btn:focus-visible .seal-medallion {
+  border-color: var(--gold-bright);
+}
+
+.seal-btn:hover .seal-cta,
+.seal-btn:focus-visible .seal-cta {
+  color: var(--gold);
+}
+
+.gate-date {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Quiet Top Chrome
+   ========================================================================== */
+
+.chrome {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  height: var(--s-16);
+  padding: 0 clamp(16px, 4vw, 40px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--s-4);
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+body.is-scrolled .chrome {
+  background-color: rgba(18, 9, 38, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom-color: var(--hairline-quiet);
+}
+
+.chrome-brand {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--s-12);
+  min-height: var(--s-12);
+  font-family: var(--font-script);
+  font-size: 1.875rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--gold);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.chrome-brand:hover {
+  color: var(--gold-bright);
+}
+
+.chrome-nav {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+}
+
+.chrome-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--s-12);
+  padding: 0 var(--s-1);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.chrome-nav a:hover {
+  color: var(--gold);
+}
+
+.music-btn {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-width: var(--s-12);
+  min-height: var(--s-12);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--s-2);
+  background-color: rgba(18, 9, 38, 0.36);
+  color: var(--ink-primary);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.music-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+  flex-shrink: 0;
+}
+
+.music-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background-color: rgba(230, 198, 122, 0.08);
+}
+
+.music-btn.is-playing,
+.music-btn[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold);
+  background-color: rgba(230, 198, 122, 0.12);
+}
+
+@media (max-width: 599px) {
+  .chrome {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .chrome-nav {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Shared Act Rhythm & Typography
+   ========================================================================== */
+
+.act {
+  position: relative;
+  scroll-margin-top: var(--s-16);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  line-height: 1.24;
+  letter-spacing: 0.03em;
+  color: var(--gold);
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   Act 1: Pinned Full-Bleed Painted Palace Hero
+   ========================================================================== */
+
+.act-hero {
+  position: relative;
+  min-height: 175svh;
+  overflow: visible;
+  background-color: var(--bg);
+  scroll-margin-top: 0;
+}
+
+.hero-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  transform: scale(calc(1 + var(--hero-p, 0) * 0.13))
+    translateY(calc(var(--hero-p, 0) * -22px));
+  will-change: transform;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 9, 38, 0.52) 0%,
+    rgba(18, 9, 38, 0.22) 38%,
+    rgba(18, 9, 38, 0) 58%,
+    rgba(18, 9, 38, 0.88) 98%,
+    #120926 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  align-self: start;
+  justify-self: center;
+  width: 100%;
+  max-width: 960px;
+  padding: clamp(88px, 12vh, 132px) var(--s-6) var(--s-8);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+  transform: translateY(calc(var(--hero-p, 0) * -28px));
+  opacity: calc(1 - var(--hero-p, 0) * 0.42);
+  will-change: transform, opacity;
+}
+
+.bismillah {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  letter-spacing: 0;
+  font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+  font-weight: 400;
+  line-height: 2.1;
+  color: var(--ink-primary);
+}
+
+.hero-kicker {
+  font-family: var(--font-serif);
+  font-size: clamp(1.125rem, 1.9vw, 1.3125rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+}
+
+.hero-names {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 6.2vw, 4.75rem);
+  line-height: 1.12;
+  letter-spacing: 0.03em;
+  color: var(--gold);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--s-1) 0.24em;
+  text-wrap: balance;
+}
+
+.name-line {
+  white-space: nowrap;
+}
+
+.honorific {
+  font-size: 0.72em;
+  letter-spacing: 0.03em;
+  color: var(--gold);
+}
+
+.name-amp {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.84em;
+  color: var(--ink-primary);
+}
+
+.hero-meta {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink-primary);
+  margin-top: var(--s-1);
+}
+
+.hero-meta .dot {
+  color: var(--gold-deep);
+  padding: 0 var(--s-1);
+}
+
+.scroll-cue {
+  position: relative;
+  z-index: 2;
+  justify-self: center;
+  align-self: end;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  min-width: var(--s-12);
+  min-height: var(--s-12);
+  padding: var(--s-3) var(--s-4) var(--s-6);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  opacity: calc(1 - min(1, var(--hero-p, 0) * 4));
+  transition: color 0.25s ease;
+}
+
+.scroll-cue svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.scroll-cue:hover {
+  color: var(--gold);
+}
+
+@media (max-width: 767px) {
+  .act-hero {
+    min-height: 145svh;
+  }
+
+  .hero-scene img {
+    object-position: center 68%;
+  }
+
+  .hero-content {
+    padding-top: clamp(88px, 11vh, 112px);
+    gap: var(--s-2);
+  }
+}
+
+/* ==========================================================================
+   Act 2: Sacred Verse Folio
+   ========================================================================== */
+
+.act-verse {
+  background-color: var(--bg);
+  padding: clamp(72px, 11vw, 128px) var(--s-6);
+}
+
+.verse-folio {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 64px) clamp(20px, 5vw, 56px);
+  border: 1px solid var(--hairline);
+  background-color: rgba(26, 15, 51, 0.36);
+  text-align: center;
+}
+
+.script-heading {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 4.8vw, 3.25rem);
+  line-height: 1.2;
+  color: var(--gold);
+}
+
+.sf-crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-4);
+  margin: var(--s-4) auto var(--s-8);
+  color: var(--gold);
+}
+
+.sf-crest svg {
+  width: clamp(44px, 10vw, 64px);
+  height: auto;
+  stroke: currentColor;
+  stroke-width: 1;
+  fill: none;
+  flex-shrink: 0;
+}
+
+.sf-crest-letters {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.125rem;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+
+.ayah-block {
+  margin: 0;
+}
+
+.ayah-ar {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  letter-spacing: 0;
+  font-weight: 400;
+  font-size: clamp(1.625rem, 3.2vw, 2.125rem);
+  line-height: 2.1;
+  color: var(--ink-primary);
+  max-width: 34ch;
+  margin: 0 auto var(--s-6);
+}
+
+.ayah-en {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2.1vw, 1.375rem);
+  line-height: 1.68;
+  color: var(--ink-secondary);
+  max-width: 54ch;
+  margin: 0 auto var(--s-5);
+}
+
+.ayah-ref {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  letter-spacing: 0;
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: var(--gold-deep);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Act 3: The Family's Invitation
+   ========================================================================== */
+
+.act-invite {
+  background-color: var(--bg);
+  padding: clamp(72px, 11vw, 120px) var(--s-6);
+  text-align: center;
+}
+
+.invite-arch {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: var(--s-4) clamp(20px, 4vw, 48px) var(--s-6);
+  border-left: 1px solid var(--hairline-quiet);
+  border-right: 1px solid var(--hairline-quiet);
+}
+
+.arch-finial {
+  width: min(240px, 76%);
+  height: auto;
+  margin: 0 auto var(--s-8);
+  color: var(--gold);
+}
+
+.hosts-copy {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  line-height: 1.64;
+  color: var(--ink-primary);
+  max-width: 46ch;
+  margin: 0 auto var(--s-10);
+  text-wrap: balance;
+}
+
+.couple-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-8);
+  padding: var(--s-10) 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  font-weight: 400;
+}
+
+.person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.person-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.6vw, 2.625rem);
+  line-height: 1.18;
+  letter-spacing: 0.03em;
+  color: var(--gold);
+}
+
+.person-parents {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.125rem, 1.9vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  max-width: 28ch;
+}
+
+.couple-amp {
+  align-self: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  line-height: 1;
+  color: var(--ink-primary);
+}
+
+@media (max-width: 720px) {
+  .couple-spread {
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+    padding: var(--s-8) 0;
+  }
+}
+
+/* ==========================================================================
+   Act 4: Pinned Ruksati Ceremony & Canopy Aperture
+   ========================================================================== */
+
+.act-ruksati {
+  position: relative;
+  min-height: 155svh;
+  overflow: visible;
+  background-color: var(--bg);
+}
+
+.canopy-sticky {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: clamp(180px, 19vw, 232px) var(--s-6) clamp(88px, 11vw, 128px);
+}
+
+.canopy-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.canopy-scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform: scale(calc(1.09 - var(--pin-p, 0) * 0.09));
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .act-ruksati {
+    min-height: 130svh;
+  }
+
+  .canopy-sticky {
+    align-content: start;
+    padding: 264px var(--s-6) var(--s-16);
+  }
+
+  .canopy-sticky .ceremony-ledger {
+    margin: var(--s-6) 0;
+  }
+
+  .canopy-sticky .action-row {
+    margin-top: var(--s-6);
+  }
+}
+
+.canopy-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      #120926 0%,
+      rgba(18, 9, 38, 0.22) 12%,
+      rgba(18, 9, 38, 0.18) 50%,
+      rgba(18, 9, 38, 0.8) 88%,
+      #120926 100%
+    ),
+    radial-gradient(
+      ellipse 68% 66% at 50% 56%,
+      rgba(18, 9, 38, 0.76) 0%,
+      rgba(18, 9, 38, 0.54) 56%,
+      rgba(18, 9, 38, 0.14) 100%
+    );
+}
+
+.ruksati-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ceremony-ledger {
+  margin: var(--s-10) 0 var(--s-8);
+  border-top: 1px solid var(--hairline);
+  text-align: left;
+}
+
+.ceremony-ledger > div {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: var(--s-2) var(--s-6);
+  align-items: baseline;
+  padding: var(--s-5) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ceremony-ledger dt {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  color: var(--gold);
+}
+
+.ceremony-ledger dd {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.375rem, 2.8vw, 1.625rem);
+  line-height: 1.38;
+  color: var(--ink-primary);
+}
+
+.venue-sub {
+  display: block;
+  margin-top: var(--s-1);
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-4);
+  margin-top: var(--s-8);
+}
+
+/* Deliberate Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--s-12);
+  padding: var(--s-3) var(--s-6);
+  border-radius: var(--s-2);
+  border: 1px solid transparent;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  background-color: var(--gold);
+  color: var(--bg);
+  border-color: var(--gold);
+}
+
+.btn-primary:hover {
+  background-color: var(--gold-bright);
+  border-color: var(--gold-bright);
+}
+
+.btn-ghost {
+  background-color: rgba(18, 9, 38, 0.56);
+  color: var(--ink-primary);
+  border-color: rgba(247, 239, 224, 0.42);
+}
+
+.btn-ghost:hover {
+  background-color: rgba(230, 198, 122, 0.12);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.btn-sm {
+  min-height: var(--s-12);
+  padding: var(--s-3) var(--s-5);
+  font-size: 1.0625rem;
+}
+
+@media (max-width: 520px) {
+  .ceremony-ledger > div {
+    grid-template-columns: 1fr;
+    gap: var(--s-1);
+    padding: var(--s-4) 0;
+  }
+
+  .action-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-row .btn {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Act 5: The Keepsake Music Box & Countdown
+   ========================================================================== */
+
+.act-keepsake {
+  background-color: var(--bg);
+  padding: clamp(72px, 11vw, 128px) var(--s-6);
+}
+
+.keepsake-split {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.keepsake-object {
+  display: flex;
+  justify-content: center;
+  transform: translateY(calc((0.5 - var(--act-p, 0.5)) * 20px));
+  will-change: transform;
+}
+
+.music-box-trigger {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-4);
+  width: 100%;
+  max-width: 480px;
+  min-height: var(--s-12);
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+.keepsake-rings {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 62%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(230, 198, 122, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease-ceremony);
+}
+
+.music-box-trigger.is-playing .keepsake-rings,
+.music-box-trigger[aria-pressed="true"] .keepsake-rings {
+  opacity: 1;
+}
+
+.music-box-trigger img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  -webkit-mask-image: radial-gradient(
+    ellipse 84% 82% at 50% 50%,
+    #000 62%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 84% 82% at 50% 50%,
+    #000 62%,
+    transparent 100%
+  );
+}
+
+.music-box-caption {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+  transition: color 0.25s ease;
+}
+
+.music-box-trigger:hover .music-box-caption,
+.music-box-trigger:focus-visible .music-box-caption,
+.music-box-trigger.is-playing .music-box-caption,
+.music-box-trigger[aria-pressed="true"] .music-box-caption {
+  color: var(--gold);
+}
+
+.keepsake-timer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.timer-kicker {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--gold-deep);
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  padding: var(--s-6) 0;
+}
+
+.cd-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  text-align: center;
+}
+
+.cd-unit + .cd-unit {
+  border-left: 1px solid var(--hairline-quiet);
+}
+
+.cd-unit b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.05;
+  color: var(--gold);
+}
+
+.cd-unit span {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--ink-secondary);
+}
+
+.timer-note {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 860px) {
+  .keepsake-split {
+    grid-template-columns: 1fr;
+    gap: var(--s-10);
+  }
+
+  .keepsake-timer {
+    text-align: center;
+  }
+}
+
+@media (max-width: 440px) {
+  .countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--s-5);
+  }
+
+  .cd-unit:nth-child(3) {
+    border-left: 0;
+  }
+}
+
+/* ==========================================================================
+   Act 6: RSVP Hairline Ledger, Closing & klyrò Colophon
+   ========================================================================== */
+
+.act-rsvp {
+  background-color: var(--bg);
+  padding: clamp(72px, 11vw, 120px) var(--s-6) clamp(64px, 9vw, 96px);
+}
+
+.rsvp-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.rsvp-sub {
+  font-family: var(--font-serif);
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  margin: var(--s-3) 0 var(--s-10);
+}
+
+.rsvp-ledger {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+  text-align: left;
+}
+
+.rsvp-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4) var(--s-6);
+  padding: var(--s-5) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.rsvp-phone {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.25rem, 2.2vw, 1.375rem);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--ink-primary);
+}
+
+.rsvp-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .rsvp-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s-4);
+  }
+
+  .rsvp-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-3);
+  }
+
+  .rsvp-actions .btn {
+    width: 100%;
+  }
+}
+
+.act-close {
+  background-color: var(--bg);
+  padding: clamp(56px, 9vw, 96px) var(--s-6) var(--s-12);
+  text-align: center;
+}
+
+.close-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.close-date {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.close-dua {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.2vw, 2.75rem);
+  line-height: 1.25;
+  color: var(--ink-primary);
+  margin-top: var(--s-2);
+}
+
+.close-hosts {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1875rem, 2vw, 1.375rem);
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.back-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--s-12);
+  padding: 0 var(--s-4);
+  margin-top: var(--s-4);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.back-top:hover {
+  color: var(--gold);
+  border-bottom-color: var(--hairline);
+}
+
+.klyro-colophon {
+  max-width: 760px;
+  margin: 56px auto 0;
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--hairline-quiet);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.klyro-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--s-12);
+  padding: 0 var(--s-3);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgba(215, 201, 179, 0.58);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.klyro-link svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.klyro-link:hover {
+  color: var(--gold);
+}
+
+/* ==========================================================================
+   ScrollCraft Calm Entrance Reveals
+   ========================================================================== */
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.65s var(--ease-ceremony),
+    transform 0.65s var(--ease-ceremony);
+}
+
+.js .reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .door,
+  .gate,
+  .gate-center,
+  .chrome,
+  .seal-ring,
+  .seal-medallion,
+  .seal-cta,
+  .btn,
+  .music-btn,
+  .music-box-caption,
+  .js .reveal {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .act-hero,
+  .act-ruksati,
+  .canopy-sticky {
+    min-height: 100svh !important;
+  }
+
+  .hero-sticky,
+  .canopy-sticky {
+    position: relative !important;
+  }
+
+  .scroll-rail {
+    display: none;
+  }
+
+  .hero-scene img,
+  .hero-content,
+  .canopy-scene img,
+  .keepsake-object {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .hero-content,
+  .scroll-cue {
+    opacity: 1 !important;
+  }
+
+  [data-sc-draw] path {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
