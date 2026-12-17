@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dr. Sumaiya &amp; Mo. Faiz · Ruksati · 14 January 2027 · Bharuch</title>
-  <meta name="theme-color" content="#120926">
-  <meta name="description" content="Late Gulambhai Attarwala and Mrs. Memunabai Attarwala invite you to the Ruksati Ceremony of Dr. Sumaiya and Mo. Faiz on Thursday, 14 January 2027 at Aadil Bunglows, Bharuch">
+  <title>Dr. Sumaiya &amp; Md. Faiz · Ruksati · 14 January 2027 · Bharuch</title>
+  <meta name="theme-color" content="#faf4eb">
+  <meta name="description" content="Late Gulambhai Attarwala and Mrs. Memunabai Attarwala invite you to the Ruksati Ceremony of Dr. Sumaiya and Md. Faiz on Thursday, 14 January 2027 at Aadil Bunglows, Bharuch">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sumaiya-faiz-ruksati.vercel.app/">
-  <meta property="og:title" content="Dr. Sumaiya &amp; Mo. Faiz · Ruksati · 14 January 2027 · Bharuch">
+  <meta property="og:title" content="Dr. Sumaiya &amp; Md. Faiz · Ruksati · 14 January 2027 · Bharuch">
   <meta property="og:description" content="Ruksati Ceremony on Thursday, 14 January 2027 · 8:00 PM onwards · Aadil Bunglows, Bharuch">
   <meta property="og:image" content="https://sumaiya-faiz-ruksati.vercel.app/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Ruksati Ceremony invitation of Dr. Sumaiya and Mo. Faiz, 14 January 2027, Bharuch">
+  <meta property="og:image:alt" content="Ruksati Ceremony invitation of Dr. Sumaiya and Md. Faiz, 14 January 2027, Bharuch">
   <link rel="preload" href="fonts/Cinzel-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/hero-palace.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="fonts/PinyonScript-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/hero-floral.jpg" as="image" fetchpriority="high">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body class="is-gated">
-  <canvas id="starlight" class="starlight" aria-hidden="true"></canvas>
+  <canvas id="petals" class="petals" aria-hidden="true"></canvas>
   <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
 
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Wedding Invitation Gate">
@@ -35,7 +36,7 @@
     </div>
     <div class="gate-center">
       <p class="gate-bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
-      <button class="seal-btn" id="openGate" type="button" aria-label="Open the wedding invitation of Dr. Sumaiya and Mo. Faiz">
+      <button class="seal-btn" id="openGate" type="button" aria-label="Open the wedding invitation of Dr. Sumaiya and Md. Faiz">
         <span class="seal-ring" aria-hidden="true"></span>
         <span class="seal-medallion" aria-hidden="true"><span class="seal-mono">SF</span></span>
         <span class="seal-cta">Tap to open the invitation</span>
@@ -49,7 +50,7 @@
     <nav class="chrome-nav" aria-label="Invitation sections">
       <a href="#invitation">Invitation</a>
       <a href="#ruksati">Ruksati</a>
-      <a href="#rsvp">RSVP</a>
+      <a href="#countdown-section">Countdown</a>
     </nav>
     <button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Toggle wedding melody">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -59,14 +60,17 @@
       </svg>
       <span class="music-label">Play melody</span>
     </button>
-    <audio id="bgAudio" src="music/flute.mp3" loop preload="none"></audio>
+    <audio id="bgAudio" src="music/flute.mp3" loop preload="auto" playsinline></audio>
   </header>
 
   <main id="main">
     <section class="act act-hero" id="hero" data-sc-act="hero" data-sc-pin aria-labelledby="heroNames">
       <div class="hero-sticky">
         <figure class="hero-scene" aria-hidden="true">
-          <img src="assets/hero-palace.jpg" alt="" fetchpriority="high">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/hero-floral-mobile.jpg">
+            <img src="assets/hero-floral.jpg" alt="" fetchpriority="high">
+          </picture>
           <div class="hero-scrim"></div>
         </figure>
         <div class="hero-content">
@@ -75,7 +79,7 @@
           <h1 class="hero-names" id="heroNames">
             <span class="name-line"><span class="honorific">Dr.</span> Sumaiya</span>
             <span class="name-amp" aria-hidden="true">&amp;</span>
-            <span class="name-line">Mo. Faiz</span>
+            <span class="name-line">Md. Faiz</span>
           </h1>
           <p class="hero-meta">Thursday, 14 January 2027 <span class="dot" aria-hidden="true">·</span> Bharuch</p>
         </div>
@@ -126,7 +130,7 @@
           <path d="M120 6c-3 4-3 8 0 11 3-3 3-7 0-11Z"/>
           <circle cx="120" cy="24" r="1.4" fill="currentColor" stroke="none"/>
         </svg>
-        <p class="hosts-copy">Late Gulambhai Attarwala and Mrs. Memunabai Attarwala, invites you to the Ruksati Ceremony of their Beloved Grand-daughter,</p>
+        <p class="hosts-copy">Late Gulambhai Attarwala and Mrs. Memunabai Attarwala invite you to the Ruksati Ceremony of their Beloved Grand-daughter,</p>
         <h2 class="couple-spread" id="coupleHeading">
           <span class="person">
             <span class="person-name">Dr. Sumaiya</span>
@@ -134,7 +138,7 @@
           </span>
           <span class="couple-amp" aria-hidden="true">&amp;</span>
           <span class="person">
-            <span class="person-name">Mo. Faiz</span>
+            <span class="person-name">Md. Faiz</span>
             <span class="person-parents">S/O Mrs. &amp; Mr. Mo. Fuzail Amdani</span>
           </span>
         </h2>
@@ -144,7 +148,10 @@
     <section class="act act-ruksati" id="ruksati" data-sc-act="ruksati" data-sc-pin aria-labelledby="ruksatiTitle">
       <div class="canopy-sticky">
         <figure class="canopy-scene" aria-hidden="true">
-          <img src="assets/ruksati-canopy.jpg" alt="" loading="lazy">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/venue-floral-mobile.jpg">
+            <img src="assets/venue-floral.jpg" alt="" loading="lazy">
+          </picture>
           <div class="canopy-scrim"></div>
         </figure>
         <div class="ruksati-inner">
@@ -171,7 +178,7 @@
               </svg>
               Open in Google Maps
             </a>
-            <a class="btn btn-ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Ruksati+Ceremony%3A+Dr.+Sumaiya+%26+Mo.+Faiz&amp;dates=20270114T143000Z%2F20270114T173000Z&amp;location=Aadil+Bunglows%2C+Opp.+Iqra+College%2C+Bharuch-Dahej+Road%2C+Bharuch+392012&amp;details=8%3A00+PM+onwards" target="_blank" rel="noopener">
+            <a class="btn btn-ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Ruksati+Ceremony%3A+Dr.+Sumaiya+%26+Md.+Faiz&amp;dates=20270114T143000Z%2F20270114T173000Z&amp;location=Aadil+Bunglows%2C+Opp.+Iqra+College%2C+Bharuch-Dahej+Road%2C+Bharuch+392012&amp;details=8%3A00+PM+onwards" target="_blank" rel="noopener">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="5" width="18" height="16" rx="2"/>
                 <path d="M16 3v4M8 3v4M3 10h18"/>
@@ -183,62 +190,47 @@
       </div>
     </section>
 
-    <section class="act act-keepsake" id="countdown-section" data-sc-act="keepsake" aria-labelledby="countTitle">
-      <div class="keepsake-split">
-        <div class="keepsake-object">
-          <button class="music-box-trigger" id="musicBoxTrigger" type="button" aria-pressed="false" aria-label="Play or pause the Ruksati keepsake melody">
-            <span class="keepsake-rings" aria-hidden="true"></span>
-            <img src="assets/music-box.jpg" alt="Hand-painted ivory and gold Mughal heirloom wedding music box" loading="lazy">
-            <span class="music-box-caption" id="musicBoxCaption">Tap the keepsake to play melody</span>
-          </button>
-        </div>
-        <div class="keepsake-timer">
-          <p class="timer-kicker">14 · 01 · 2027</p>
-          <h2 class="section-title" id="countTitle">Until the Ruksati</h2>
-          <div class="countdown-grid" id="countdown" role="timer" aria-live="off">
-            <div class="cd-unit"><b id="cd-d">00</b><span>Days</span></div>
-            <div class="cd-unit"><b id="cd-h">00</b><span>Hours</span></div>
-            <div class="cd-unit"><b id="cd-m">00</b><span>Minutes</span></div>
-            <div class="cd-unit"><b id="cd-s">00</b><span>Seconds</span></div>
-          </div>
-          <p class="timer-note">Eight in the evening, Bharuch</p>
-        </div>
-      </div>
-    </section>
+    <section class="act act-countdown" id="countdown-section" data-sc-act="countdown" aria-labelledby="countTitle">
+      <div class="countdown-inner">
+        <p class="save-kicker">Save the date</p>
+        <svg class="countdown-flower" data-sc-draw width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 4c2.4 3.2 2.4 7.2 0 10.4-2.4-3.2-2.4-7.2 0-10.4Z"/>
+          <path d="M27.4 12.3c-3.8 1.2-7.6 0-9.9-3.2 3.8-1.2 7.6 0 9.9 3.2Z"/>
+          <path d="M23 25.7c-2.4-3.2-2.4-7.2 0-10.4 2.4 3.2 2.4 7.2 0 10.4Z"/>
+          <path d="M9 25.7c2.4-3.2 2.4-7.2 0-10.4-2.4 3.2-2.4 7.2 0 10.4Z"/>
+          <path d="M4.6 12.3c3.8 1.2 7.6 0 9.9-3.2-3.8-1.2-7.6 0-9.9 3.2Z"/>
+          <circle cx="16" cy="16" r="2.2" fill="currentColor" stroke="none"/>
+        </svg>
+        <h2 class="countdown-heading" id="countTitle">Until the Ruksati</h2>
+        <p class="save-date-lockup">
+          <span class="save-day">14</span>
+          <span class="save-month">January</span>
+          <span class="save-year">2027</span>
+        </p>
+        <p class="save-sub">Thursday · 8:00 PM onwards · Bharuch</p>
 
-    <section class="act act-rsvp" id="rsvp" data-sc-act="rsvp" aria-labelledby="rsvpTitle">
-      <div class="rsvp-wrap">
-        <h2 class="section-title" id="rsvpTitle">Kindly confirm your presence</h2>
-        <p class="rsvp-sub">Reach the family directly by phone or WhatsApp</p>
-        <ul class="rsvp-ledger" id="rsvpList"></ul>
-        <template id="rsvpRow">
-          <li class="rsvp-item">
-            <span class="rsvp-phone"></span>
-            <div class="rsvp-actions">
-              <a class="btn btn-primary btn-sm" data-call href="#">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5L16 14l4 1.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/>
-                </svg>
-                Call
-              </a>
-              <a class="btn btn-ghost btn-sm" data-wa href="#" target="_blank" rel="noopener">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/>
-                  <path d="M9.2 8.6c.2 2.9 2.4 5.2 5.4 5.6l1-1.1-1.8-.9-.8.8a4 4 0 0 1-2.2-2.2l.8-.8-.9-1.8Z"/>
-                </svg>
-                WhatsApp
-              </a>
-            </div>
-          </li>
-        </template>
+        <div class="countdown-grid" id="countdown" role="timer" aria-live="off">
+          <div class="cd-box"><b id="cd-d">00</b><span>Days</span></div>
+          <div class="cd-box"><b id="cd-h">00</b><span>Hours</span></div>
+          <div class="cd-box"><b id="cd-m">00</b><span>Minutes</span></div>
+          <div class="cd-box"><b id="cd-s">00</b><span>Seconds</span></div>
+        </div>
       </div>
     </section>
 
     <footer class="act act-close" id="closing" data-sc-act="close" aria-label="Closing">
       <div class="close-inner">
+        <svg class="close-flourish" data-sc-draw width="160" height="24" viewBox="0 0 160 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 12h58"/>
+          <path d="M156 12H98"/>
+          <path d="M80 4c-3.5 4-3.5 12 0 16 3.5-4 3.5-12 0-16Z"/>
+          <path d="M68 12c4-3 8-3 12 0-4 3-8 3-12 0Z"/>
+          <path d="M92 12c-4-3-8-3-12 0 4 3 8 3 12 0Z"/>
+        </svg>
         <p class="close-date">14 · 01 · 2027</p>
         <p class="close-dua">With love and duas,</p>
-        <p class="close-hosts">Late Gulambhai Attarwala<br>&amp; Mrs. Memunabai Attarwala</p>
+        <p class="close-family">Attarwala Family</p>
+        <p class="close-venue">Aadil Bunglows, Bharuch</p>
         <a class="back-top" href="#hero">Back to top</a>
       </div>
       <div class="klyro-colophon">

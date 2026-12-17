@@ -1,28 +1,31 @@
 /* ==========================================================================
-   Dr. Sumaiya & Mo. Faiz — Ruksati Ceremony · 14 January 2027 · Bharuch
-   Editorial Art Direction & ScrollCraft Stylesheet
+   Dr. Sumaiya & Md. Faiz — Ruksati Ceremony · 14 January 2027 · Bharuch
+   Sunlit Floral Editorial & Royal Burgundy ScrollCraft Stylesheet
    ========================================================================== */
 
 :root {
-  /* Midnight-plum neutral ramp, antique gold & damask rose accent */
-  --bg: #120926;
-  --bg-raised: #1a0f33;
-  --bg-surface: #221442;
+  /* Warm sunlit ivory neutral ramp, royal wine burgundy & antique gold */
+  --bg: #faf4eb;
+  --bg-soft: #f4ebdd;
+  --bg-card: #fcf8f1;
+  --bg-burgundy: #5e192d;
+  --bg-burgundy-deep: #43101f;
+  --bg-burgundy-hover: #732038;
 
-  --ink-primary: #f7efe0;
-  --ink-secondary: #d7c9b3;
-  --ink-muted: #9f8fb3;
+  --ink-primary: #4b1526;
+  --ink-body: #36262b;
+  --ink-muted: #7b6469;
 
-  --gold: #e6c67a;
-  --gold-bright: #f0d799;
-  --gold-deep: #c59b49;
+  --ivory: #faf4eb;
+  --ivory-soft: #f0e3d6;
 
-  --rose: #c83e6b;
-  --rose-deep: #9e2b52;
-  --rose-shadow: #6b1a36;
+  --gold: #b48a3e;
+  --gold-deep: #8f6a28;
+  --gold-light: #e5c683;
 
-  --hairline: rgba(230, 198, 122, 0.22);
-  --hairline-quiet: rgba(247, 239, 224, 0.12);
+  --hairline: rgba(180, 138, 62, 0.34);
+  --hairline-quiet: rgba(75, 21, 38, 0.14);
+  --hairline-light: rgba(229, 198, 131, 0.34);
 
   /* Local typography */
   --font-display: "Cinzel", Georgia, serif;
@@ -43,7 +46,6 @@
   --s-16: 64px;
   --s-20: 80px;
   --s-24: 96px;
-  --s-30: 120px;
 
   /* Motion & ScrollCraft defaults */
   --ease-ceremony: cubic-bezier(0.22, 1, 0.36, 1);
@@ -69,7 +71,7 @@
 
 html {
   background-color: var(--bg);
-  color: var(--ink-primary);
+  color: var(--ink-body);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
@@ -78,7 +80,7 @@ body {
   margin: 0;
   min-height: 100%;
   background-color: var(--bg);
-  color: var(--ink-primary);
+  color: var(--ink-body);
   font-family: var(--font-serif);
   font-size: clamp(18px, 1.4vw, 20px);
   font-weight: 400;
@@ -125,29 +127,28 @@ a {
 }
 
 ::selection {
-  background-color: rgba(158, 43, 82, 0.56);
+  background-color: rgba(94, 25, 45, 0.16);
   color: var(--ink-primary);
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--bg-burgundy);
   outline-offset: 3px;
 }
 
 /* ==========================================================================
-   Ambient Upper-Sky Starlight Canvas
+   Drifting Watercolor Petals Canvas & ScrollCraft Progress Rail
    ========================================================================== */
 
-.starlight {
+.petals {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 3;
+  z-index: 4;
   pointer-events: none;
 }
 
-/* ScrollCraft 2px antique-gold global chapter thread */
 .scroll-rail {
   position: fixed;
   top: 0;
@@ -156,7 +157,7 @@ a {
   height: 2px;
   z-index: 50;
   pointer-events: none;
-  background-color: var(--gold);
+  background-color: var(--bg-burgundy);
   transform-origin: left center;
   transform: scaleX(var(--scroll-p, 0));
   will-change: transform;
@@ -169,14 +170,14 @@ body.is-gated .scroll-rail {
 }
 
 /* ==========================================================================
-   Prologue: Carved Mughal Jaali Gate
+   Prologue: Symmetrical Floral Ivory Double-Fold Gate
    ========================================================================== */
 
 .gate {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background-color: var(--bg);
+  background-color: var(--bg-soft);
   overflow: hidden;
   transition: opacity 0.45s ease, visibility 0.45s ease;
 }
@@ -204,7 +205,7 @@ body.is-open .gate {
   width: 50%;
   height: 100%;
   overflow: hidden;
-  background-color: var(--bg-raised);
+  background-color: var(--bg-soft);
   backface-visibility: hidden;
   will-change: transform;
   transition: transform 1.35s var(--ease-ceremony);
@@ -234,15 +235,15 @@ body.is-open .gate {
   object-position: left center;
 }
 
-/* Subtle architectural seam shadow along the door centerline */
+/* Crisp center fold crease shadow */
 .door-left::after {
   content: "";
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
-  width: 24px;
-  background: linear-gradient(to left, rgba(8, 3, 18, 0.52), transparent);
+  width: 16px;
+  background: linear-gradient(to left, rgba(75, 21, 38, 0.12), transparent);
   pointer-events: none;
 }
 
@@ -252,8 +253,8 @@ body.is-open .gate {
   top: 0;
   left: 0;
   bottom: 0;
-  width: 24px;
-  background: linear-gradient(to right, rgba(8, 3, 18, 0.52), transparent);
+  width: 16px;
+  background: linear-gradient(to right, rgba(75, 21, 38, 0.12), transparent);
   pointer-events: none;
 }
 
@@ -279,10 +280,10 @@ body.is-open .door-right {
   padding: var(--s-8) var(--s-6);
   text-align: center;
   background: radial-gradient(
-    ellipse 340px 380px at 50% 50%,
-    rgba(18, 9, 38, 0.84) 0%,
-    rgba(18, 9, 38, 0.52) 56%,
-    rgba(18, 9, 38, 0) 100%
+    ellipse 320px 360px at 50% 50%,
+    rgba(250, 244, 235, 0.92) 0%,
+    rgba(250, 244, 235, 0.65) 58%,
+    rgba(250, 244, 235, 0) 100%
   );
   transition: opacity 0.45s var(--ease-ceremony);
 }
@@ -308,8 +309,8 @@ body.is-open .gate-center {
   justify-items: center;
   row-gap: var(--s-4);
   padding: var(--s-2);
-  min-width: 48px;
-  min-height: 48px;
+  min-width: var(--s-12);
+  min-height: var(--s-12);
   background: none;
   border: 0;
   cursor: pointer;
@@ -324,7 +325,7 @@ body.is-open .gate-center {
   width: 136px;
   height: 136px;
   border-radius: 50%;
-  border: 1px solid rgba(230, 198, 122, 0.44);
+  border: 1px solid rgba(180, 138, 62, 0.56);
   transition: border-color 0.3s ease;
 }
 
@@ -339,16 +340,16 @@ body.is-open .gate-center {
   place-items: center;
   background: radial-gradient(
     circle at 34% 28%,
-    #b63561 0%,
-    var(--rose-deep) 58%,
-    var(--rose-shadow) 100%
+    #77223a 0%,
+    var(--bg-burgundy) 58%,
+    var(--bg-burgundy-deep) 100%
   );
-  border: 1.5px solid var(--gold);
+  border: 1.5px solid var(--gold-light);
   box-shadow:
-    inset 0 0 0 5px rgba(18, 9, 38, 0.3),
-    inset 0 0 0 6px rgba(230, 198, 122, 0.48),
-    0 12px 28px rgba(8, 3, 18, 0.56);
-  transition: border-color 0.3s ease, background-color 0.3s ease;
+    inset 0 0 0 5px rgba(250, 244, 235, 0.16),
+    inset 0 0 0 6px rgba(229, 198, 131, 0.42),
+    0 12px 28px rgba(75, 21, 38, 0.24);
+  transition: border-color 0.3s ease;
 }
 
 .seal-mono {
@@ -356,15 +357,15 @@ body.is-open .gate-center {
   font-weight: 400;
   font-size: 2.75rem;
   line-height: 1;
-  color: var(--ink-primary);
+  color: var(--ivory);
   padding-top: var(--s-1);
 }
 
 .seal-cta {
   grid-area: 2 / 1;
   font-family: var(--font-serif);
-  font-size: 1.1875rem;
-  font-weight: 500;
+  font-size: 1.25rem;
+  font-weight: 600;
   line-height: 1.4;
   color: var(--ink-primary);
   letter-spacing: 0.01em;
@@ -373,26 +374,26 @@ body.is-open .gate-center {
 
 .seal-btn:hover .seal-ring,
 .seal-btn:focus-visible .seal-ring {
-  border-color: var(--gold);
+  border-color: var(--bg-burgundy);
 }
 
 .seal-btn:hover .seal-medallion,
 .seal-btn:focus-visible .seal-medallion {
-  border-color: var(--gold-bright);
+  border-color: var(--ivory);
 }
 
 .seal-btn:hover .seal-cta,
 .seal-btn:focus-visible .seal-cta {
-  color: var(--gold);
+  color: var(--gold-deep);
 }
 
 .gate-date {
   font-family: var(--font-serif);
   font-variant-numeric: tabular-nums;
   font-size: 1.125rem;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.4;
-  color: var(--ink-secondary);
+  color: var(--ink-muted);
 }
 
 /* ==========================================================================
@@ -417,7 +418,7 @@ body.is-open .gate-center {
 }
 
 body.is-scrolled .chrome {
-  background-color: rgba(18, 9, 38, 0.88);
+  background-color: rgba(250, 244, 235, 0.92);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom-color: var(--hairline-quiet);
@@ -433,13 +434,13 @@ body.is-scrolled .chrome {
   font-size: 1.875rem;
   font-weight: 400;
   line-height: 1;
-  color: var(--gold);
+  color: var(--ink-primary);
   text-decoration: none;
   transition: color 0.25s ease;
 }
 
 .chrome-brand:hover {
-  color: var(--gold-bright);
+  color: var(--gold-deep);
 }
 
 .chrome-nav {
@@ -457,13 +458,13 @@ body.is-scrolled .chrome {
   font-family: var(--font-serif);
   font-size: 1.0625rem;
   font-weight: 500;
-  color: var(--ink-secondary);
+  color: var(--ink-body);
   text-decoration: none;
   transition: color 0.25s ease;
 }
 
 .chrome-nav a:hover {
-  color: var(--gold);
+  color: var(--ink-primary);
 }
 
 .music-btn {
@@ -477,11 +478,11 @@ body.is-scrolled .chrome {
   padding: 0 var(--s-3);
   border: 1px solid var(--hairline);
   border-radius: var(--s-2);
-  background-color: rgba(18, 9, 38, 0.36);
+  background-color: rgba(250, 244, 235, 0.86);
   color: var(--ink-primary);
   font-family: var(--font-serif);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   cursor: pointer;
   transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
@@ -497,16 +498,15 @@ body.is-scrolled .chrome {
 }
 
 .music-btn:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-  background-color: rgba(230, 198, 122, 0.08);
+  border-color: var(--bg-burgundy);
+  background-color: var(--bg-soft);
 }
 
 .music-btn.is-playing,
 .music-btn[aria-pressed="true"] {
-  border-color: var(--gold);
-  color: var(--gold);
-  background-color: rgba(230, 198, 122, 0.12);
+  background-color: var(--bg-burgundy);
+  border-color: var(--bg-burgundy);
+  color: var(--ivory);
 }
 
 @media (max-width: 599px) {
@@ -535,17 +535,17 @@ body.is-scrolled .chrome {
   font-size: clamp(1.75rem, 3.6vw, 2.5rem);
   line-height: 1.24;
   letter-spacing: 0.03em;
-  color: var(--gold);
+  color: var(--ink-primary);
   text-wrap: balance;
 }
 
 /* ==========================================================================
-   Act 1: Pinned Full-Bleed Painted Palace Hero
+   Act 1: Pinned Sunlit Floral Hero
    ========================================================================== */
 
 .act-hero {
   position: relative;
-  min-height: 175svh;
+  min-height: 165svh;
   overflow: visible;
   background-color: var(--bg);
   scroll-margin-top: 0;
@@ -558,6 +558,7 @@ body.is-scrolled .chrome {
   overflow: hidden;
   display: grid;
   grid-template-rows: 1fr auto;
+  align-items: center;
 }
 
 .hero-scene {
@@ -568,44 +569,57 @@ body.is-scrolled .chrome {
   pointer-events: none;
 }
 
+.hero-scene picture,
+.canopy-scene picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .hero-scene img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 62%;
-  transform: scale(calc(1 + var(--hero-p, 0) * 0.13))
-    translateY(calc(var(--hero-p, 0) * -22px));
+  object-position: center center;
+  transform: scale(calc(1 + var(--hero-p, 0) * 0.09))
+    translateY(calc(var(--hero-p, 0) * -14px));
   will-change: transform;
 }
 
 .hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(18, 9, 38, 0.52) 0%,
-    rgba(18, 9, 38, 0.22) 38%,
-    rgba(18, 9, 38, 0) 58%,
-    rgba(18, 9, 38, 0.88) 98%,
-    #120926 100%
-  );
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(250, 244, 235, 0.25) 0%,
+      rgba(250, 244, 235, 0) 24%,
+      rgba(250, 244, 235, 0) 82%,
+      #faf4eb 100%
+    ),
+    radial-gradient(
+      ellipse 64% 58% at 50% 50%,
+      rgba(250, 244, 235, 0.74) 0%,
+      rgba(250, 244, 235, 0.32) 64%,
+      rgba(250, 244, 235, 0) 100%
+    );
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
-  align-self: start;
+  align-self: center;
   justify-self: center;
   width: 100%;
-  max-width: 960px;
-  padding: clamp(88px, 12vh, 132px) var(--s-6) var(--s-8);
+  max-width: 920px;
+  padding: var(--s-16) var(--s-6) var(--s-6);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--s-3);
-  transform: translateY(calc(var(--hero-p, 0) * -28px));
-  opacity: calc(1 - var(--hero-p, 0) * 0.42);
+  transform: translateY(calc(var(--hero-p, 0) * -24px));
+  opacity: calc(1 - var(--hero-p, 0) * 0.38);
   will-change: transform, opacity;
 }
 
@@ -613,7 +627,7 @@ body.is-scrolled .chrome {
   font-family: var(--font-arabic);
   direction: rtl;
   letter-spacing: 0;
-  font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+  font-size: clamp(1.375rem, 2.5vw, 1.75rem);
   font-weight: 400;
   line-height: 2.1;
   color: var(--ink-primary);
@@ -621,19 +635,19 @@ body.is-scrolled .chrome {
 
 .hero-kicker {
   font-family: var(--font-serif);
-  font-size: clamp(1.125rem, 1.9vw, 1.3125rem);
-  font-weight: 500;
+  font-size: clamp(1.125rem, 1.9vw, 1.375rem);
+  font-weight: 600;
   line-height: 1.4;
-  color: var(--ink-secondary);
+  color: var(--gold-deep);
 }
 
 .hero-names {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.25rem, 6.2vw, 4.75rem);
+  font-size: clamp(2.25rem, 6vw, 4.625rem);
   line-height: 1.12;
   letter-spacing: 0.03em;
-  color: var(--gold);
+  color: var(--ink-primary);
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -649,7 +663,7 @@ body.is-scrolled .chrome {
 .honorific {
   font-size: 0.72em;
   letter-spacing: 0.03em;
-  color: var(--gold);
+  color: var(--ink-primary);
 }
 
 .name-amp {
@@ -657,16 +671,16 @@ body.is-scrolled .chrome {
   font-style: italic;
   font-weight: 400;
   font-size: 0.84em;
-  color: var(--ink-primary);
+  color: var(--gold-deep);
 }
 
 .hero-meta {
   font-family: var(--font-serif);
   font-variant-numeric: tabular-nums;
-  font-size: clamp(1.125rem, 2vw, 1.375rem);
-  font-weight: 400;
+  font-size: clamp(1.1875rem, 2vw, 1.4375rem);
+  font-weight: 500;
   line-height: 1.45;
-  color: var(--ink-primary);
+  color: var(--ink-body);
   margin-top: var(--s-1);
 }
 
@@ -690,8 +704,8 @@ body.is-scrolled .chrome {
   padding: var(--s-3) var(--s-4) var(--s-6);
   font-family: var(--font-serif);
   font-size: 1rem;
-  font-weight: 500;
-  color: var(--ink-secondary);
+  font-weight: 600;
+  color: var(--ink-muted);
   text-decoration: none;
   opacity: calc(1 - min(1, var(--hero-p, 0) * 4));
   transition: color 0.25s ease;
@@ -706,20 +720,16 @@ body.is-scrolled .chrome {
 }
 
 .scroll-cue:hover {
-  color: var(--gold);
+  color: var(--ink-primary);
 }
 
 @media (max-width: 767px) {
   .act-hero {
-    min-height: 145svh;
-  }
-
-  .hero-scene img {
-    object-position: center 68%;
+    min-height: 135svh;
   }
 
   .hero-content {
-    padding-top: clamp(88px, 11vh, 112px);
+    padding: var(--s-16) var(--s-6) var(--s-4);
     gap: var(--s-2);
   }
 }
@@ -730,7 +740,7 @@ body.is-scrolled .chrome {
 
 .act-verse {
   background-color: var(--bg);
-  padding: clamp(72px, 11vw, 128px) var(--s-6);
+  padding: clamp(72px, 10vw, 116px) var(--s-6);
 }
 
 .verse-folio {
@@ -738,7 +748,7 @@ body.is-scrolled .chrome {
   margin: 0 auto;
   padding: clamp(40px, 6vw, 64px) clamp(20px, 5vw, 56px);
   border: 1px solid var(--hairline);
-  background-color: rgba(26, 15, 51, 0.36);
+  background-color: var(--bg-card);
   text-align: center;
 }
 
@@ -747,7 +757,7 @@ body.is-scrolled .chrome {
   font-weight: 400;
   font-size: clamp(2.25rem, 4.8vw, 3.25rem);
   line-height: 1.2;
-  color: var(--gold);
+  color: var(--ink-primary);
 }
 
 .sf-crest {
@@ -756,7 +766,7 @@ body.is-scrolled .chrome {
   justify-content: center;
   gap: var(--s-4);
   margin: var(--s-4) auto var(--s-8);
-  color: var(--gold);
+  color: var(--gold-deep);
 }
 
 .sf-crest svg {
@@ -773,7 +783,7 @@ body.is-scrolled .chrome {
   font-weight: 400;
   font-size: 1.125rem;
   letter-spacing: 0.12em;
-  color: var(--gold);
+  color: var(--ink-primary);
 }
 
 .ayah-block {
@@ -797,7 +807,7 @@ body.is-scrolled .chrome {
   font-weight: 400;
   font-size: clamp(1.25rem, 2.1vw, 1.375rem);
   line-height: 1.68;
-  color: var(--ink-secondary);
+  color: var(--ink-body);
   max-width: 54ch;
   margin: 0 auto var(--s-5);
 }
@@ -818,7 +828,7 @@ body.is-scrolled .chrome {
 
 .act-invite {
   background-color: var(--bg);
-  padding: clamp(72px, 11vw, 120px) var(--s-6);
+  padding: clamp(64px, 9vw, 108px) var(--s-6);
   text-align: center;
 }
 
@@ -834,15 +844,15 @@ body.is-scrolled .chrome {
   width: min(240px, 76%);
   height: auto;
   margin: 0 auto var(--s-8);
-  color: var(--gold);
+  color: var(--gold-deep);
 }
 
 .hosts-copy {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 500;
   font-size: clamp(1.25rem, 2.4vw, 1.5rem);
   line-height: 1.64;
-  color: var(--ink-primary);
+  color: var(--ink-body);
   max-width: 46ch;
   margin: 0 auto var(--s-10);
   text-wrap: balance;
@@ -872,15 +882,15 @@ body.is-scrolled .chrome {
   font-size: clamp(1.75rem, 3.6vw, 2.625rem);
   line-height: 1.18;
   letter-spacing: 0.03em;
-  color: var(--gold);
+  color: var(--ink-primary);
 }
 
 .person-parents {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 500;
   font-size: clamp(1.125rem, 1.9vw, 1.25rem);
   line-height: 1.5;
-  color: var(--ink-secondary);
+  color: var(--ink-muted);
   max-width: 28ch;
 }
 
@@ -891,7 +901,7 @@ body.is-scrolled .chrome {
   font-weight: 400;
   font-size: clamp(2.25rem, 4vw, 3.25rem);
   line-height: 1;
-  color: var(--ink-primary);
+  color: var(--gold-deep);
 }
 
 @media (max-width: 720px) {
@@ -903,12 +913,12 @@ body.is-scrolled .chrome {
 }
 
 /* ==========================================================================
-   Act 4: Pinned Ruksati Ceremony & Canopy Aperture
+   Act 4: Pinned Botanical Venue Arch
    ========================================================================== */
 
 .act-ruksati {
   position: relative;
-  min-height: 155svh;
+  min-height: 150svh;
   overflow: visible;
   background-color: var(--bg);
 }
@@ -920,7 +930,7 @@ body.is-scrolled .chrome {
   overflow: hidden;
   display: grid;
   place-items: center;
-  padding: clamp(180px, 19vw, 232px) var(--s-6) clamp(88px, 11vw, 128px);
+  padding: clamp(96px, 12vw, 144px) var(--s-6);
 }
 
 .canopy-scene {
@@ -935,28 +945,9 @@ body.is-scrolled .chrome {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
-  transform: scale(calc(1.09 - var(--pin-p, 0) * 0.09));
+  object-position: center center;
+  transform: scale(calc(1.07 - var(--pin-p, 0) * 0.07));
   will-change: transform;
-}
-
-@media (max-width: 767px) {
-  .act-ruksati {
-    min-height: 130svh;
-  }
-
-  .canopy-sticky {
-    align-content: start;
-    padding: 264px var(--s-6) var(--s-16);
-  }
-
-  .canopy-sticky .ceremony-ledger {
-    margin: var(--s-6) 0;
-  }
-
-  .canopy-sticky .action-row {
-    margin-top: var(--s-6);
-  }
 }
 
 .canopy-scrim {
@@ -965,24 +956,24 @@ body.is-scrolled .chrome {
   background:
     linear-gradient(
       to bottom,
-      #120926 0%,
-      rgba(18, 9, 38, 0.22) 12%,
-      rgba(18, 9, 38, 0.18) 50%,
-      rgba(18, 9, 38, 0.8) 88%,
-      #120926 100%
+      #faf4eb 0%,
+      rgba(250, 244, 235, 0) 14%,
+      rgba(250, 244, 235, 0) 86%,
+      #faf4eb 100%
     ),
     radial-gradient(
-      ellipse 68% 66% at 50% 56%,
-      rgba(18, 9, 38, 0.76) 0%,
-      rgba(18, 9, 38, 0.54) 56%,
-      rgba(18, 9, 38, 0.14) 100%
+      ellipse 64% 66% at 50% 50%,
+      rgba(250, 244, 235, 0.88) 0%,
+      rgba(250, 244, 235, 0.62) 60%,
+      rgba(250, 244, 235, 0) 100%
     );
 }
 
 .ruksati-inner {
   position: relative;
   z-index: 2;
-  max-width: 680px;
+  width: 100%;
+  max-width: 660px;
   margin: 0 auto;
   text-align: center;
 }
@@ -1004,15 +995,15 @@ body.is-scrolled .chrome {
 
 .ceremony-ledger dt {
   font-family: var(--font-serif);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 1.125rem;
   line-height: 1.4;
-  color: var(--gold);
+  color: var(--gold-deep);
 }
 
 .ceremony-ledger dd {
   font-family: var(--font-serif);
-  font-weight: 500;
+  font-weight: 600;
   font-size: clamp(1.375rem, 2.8vw, 1.625rem);
   line-height: 1.38;
   color: var(--ink-primary);
@@ -1024,7 +1015,7 @@ body.is-scrolled .chrome {
   font-weight: 400;
   font-size: 1.125rem;
   line-height: 1.5;
-  color: var(--ink-secondary);
+  color: var(--ink-body);
 }
 
 .action-row {
@@ -1065,32 +1056,44 @@ body.is-scrolled .chrome {
 }
 
 .btn-primary {
-  background-color: var(--gold);
-  color: var(--bg);
-  border-color: var(--gold);
+  background-color: var(--bg-burgundy);
+  color: var(--ivory);
+  border-color: var(--bg-burgundy);
 }
 
 .btn-primary:hover {
-  background-color: var(--gold-bright);
-  border-color: var(--gold-bright);
+  background-color: var(--bg-burgundy-hover);
+  border-color: var(--bg-burgundy-hover);
 }
 
 .btn-ghost {
-  background-color: rgba(18, 9, 38, 0.56);
+  background-color: rgba(250, 244, 235, 0.88);
   color: var(--ink-primary);
-  border-color: rgba(247, 239, 224, 0.42);
+  border-color: var(--hairline);
 }
 
 .btn-ghost:hover {
-  background-color: rgba(230, 198, 122, 0.12);
-  border-color: var(--gold);
-  color: var(--gold);
+  background-color: var(--bg-soft);
+  border-color: var(--bg-burgundy);
 }
 
-.btn-sm {
-  min-height: var(--s-12);
-  padding: var(--s-3) var(--s-5);
-  font-size: 1.0625rem;
+@media (max-width: 767px) {
+  .act-ruksati {
+    min-height: 125svh;
+  }
+
+  .canopy-sticky {
+    align-content: start;
+    padding: 248px var(--s-6) var(--s-16);
+  }
+
+  .canopy-sticky .ceremony-ledger {
+    margin: var(--s-6) 0;
+  }
+
+  .canopy-sticky .action-row {
+    margin-top: var(--s-6);
+  }
 }
 
 @media (max-width: 520px) {
@@ -1111,261 +1114,131 @@ body.is-scrolled .chrome {
 }
 
 /* ==========================================================================
-   Act 5: The Keepsake Music Box & Countdown
+   Act 5: Royal Burgundy Save-the-Date Countdown Band
    ========================================================================== */
 
-.act-keepsake {
-  background-color: var(--bg);
-  padding: clamp(72px, 11vw, 128px) var(--s-6);
-}
-
-.keepsake-split {
-  max-width: 1040px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 56px;
-  align-items: center;
-}
-
-.keepsake-object {
-  display: flex;
-  justify-content: center;
-  transform: translateY(calc((0.5 - var(--act-p, 0.5)) * 20px));
-  will-change: transform;
-}
-
-.music-box-trigger {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--s-4);
-  width: 100%;
-  max-width: 480px;
-  min-height: var(--s-12);
-  padding: 0;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  color: var(--ink-secondary);
+.act-countdown {
+  background-color: var(--bg-burgundy);
+  color: var(--ivory);
+  padding: clamp(80px, 11vw, 132px) var(--s-6);
   text-align: center;
 }
 
-.keepsake-rings {
-  position: absolute;
-  top: 44%;
-  left: 50%;
-  width: 62%;
-  aspect-ratio: 1 / 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 1px solid rgba(230, 198, 122, 0.22);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.6s var(--ease-ceremony);
-}
-
-.music-box-trigger.is-playing .keepsake-rings,
-.music-box-trigger[aria-pressed="true"] .keepsake-rings {
-  opacity: 1;
-}
-
-.music-box-trigger img {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  -webkit-mask-image: radial-gradient(
-    ellipse 84% 82% at 50% 50%,
-    #000 62%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 84% 82% at 50% 50%,
-    #000 62%,
-    transparent 100%
-  );
-}
-
-.music-box-caption {
-  font-family: var(--font-serif);
-  font-size: 1.125rem;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--ink-secondary);
-  transition: color 0.25s ease;
-}
-
-.music-box-trigger:hover .music-box-caption,
-.music-box-trigger:focus-visible .music-box-caption,
-.music-box-trigger.is-playing .music-box-caption,
-.music-box-trigger[aria-pressed="true"] .music-box-caption {
-  color: var(--gold);
-}
-
-.keepsake-timer {
+.countdown-inner {
+  max-width: 780px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: var(--s-5);
+  align-items: center;
 }
 
-.timer-kicker {
+.save-kicker {
   font-family: var(--font-serif);
-  font-variant-numeric: tabular-nums;
   font-size: 1.125rem;
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: var(--gold-deep);
+  color: var(--gold-light);
+}
+
+.countdown-flower {
+  margin: var(--s-3) auto var(--s-5);
+  color: var(--gold-light);
+}
+
+.countdown-heading {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.4vw, 3.75rem);
+  line-height: 1.15;
+  color: var(--ivory);
+}
+
+.save-date-lockup {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  margin-top: var(--s-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.save-day,
+.save-year {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  line-height: 1.1;
+  color: var(--ivory);
+}
+
+.save-month {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.1875rem, 2.2vw, 1.5rem);
+  letter-spacing: 0.08em;
+  color: var(--gold-light);
+}
+
+.save-sub {
+  margin-top: var(--s-2);
+  font-family: var(--font-serif);
+  font-size: clamp(1.0625rem, 1.9vw, 1.25rem);
+  font-weight: 400;
+  color: var(--ivory-soft);
 }
 
 .countdown-grid {
+  width: 100%;
+  max-width: 680px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--hairline);
-  border-bottom: 1px solid var(--hairline);
-  padding: var(--s-6) 0;
+  gap: var(--s-4);
+  margin-top: var(--s-10);
 }
 
-.cd-unit {
+.cd-box {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: var(--s-2);
-  padding: var(--s-2) var(--s-3);
-  text-align: center;
+  padding: var(--s-6) var(--s-3);
+  border: 1px solid var(--hairline-light);
+  background-color: rgba(67, 16, 31, 0.42);
 }
 
-.cd-unit + .cd-unit {
-  border-left: 1px solid var(--hairline-quiet);
-}
-
-.cd-unit b {
+.cd-box b {
   font-family: var(--font-display);
   font-weight: 400;
   font-variant-numeric: tabular-nums;
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-size: clamp(2rem, 4.2vw, 3rem);
   line-height: 1.05;
-  color: var(--gold);
+  color: var(--ivory);
 }
 
-.cd-unit span {
+.cd-box span {
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: 1rem;
   line-height: 1.3;
-  color: var(--ink-secondary);
+  color: var(--ivory-soft);
 }
 
-.timer-note {
-  font-family: var(--font-serif);
-  font-size: 1.125rem;
-  line-height: 1.5;
-  color: var(--ink-secondary);
-}
-
-@media (max-width: 860px) {
-  .keepsake-split {
-    grid-template-columns: 1fr;
-    gap: var(--s-10);
-  }
-
-  .keepsake-timer {
-    text-align: center;
-  }
-}
-
-@media (max-width: 440px) {
+@media (max-width: 560px) {
   .countdown-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: var(--s-5);
-  }
-
-  .cd-unit:nth-child(3) {
-    border-left: 0;
+    gap: var(--s-3);
   }
 }
 
 /* ==========================================================================
-   Act 6: RSVP Hairline Ledger, Closing & klyrò Colophon
+   Act 6: Sunlit Ivory Closing & Minimal klyrò Colophon
    ========================================================================== */
-
-.act-rsvp {
-  background-color: var(--bg);
-  padding: clamp(72px, 11vw, 120px) var(--s-6) clamp(64px, 9vw, 96px);
-}
-
-.rsvp-wrap {
-  max-width: 760px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.rsvp-sub {
-  font-family: var(--font-serif);
-  font-size: clamp(1.125rem, 2vw, 1.25rem);
-  line-height: 1.55;
-  color: var(--ink-secondary);
-  margin: var(--s-3) 0 var(--s-10);
-}
-
-.rsvp-ledger {
-  list-style: none;
-  padding: 0;
-  border-top: 1px solid var(--hairline);
-  text-align: left;
-}
-
-.rsvp-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-4) var(--s-6);
-  padding: var(--s-5) 0;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.rsvp-phone {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  font-size: clamp(1.25rem, 2.2vw, 1.375rem);
-  line-height: 1.4;
-  letter-spacing: 0.02em;
-  color: var(--ink-primary);
-}
-
-.rsvp-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--s-3);
-  flex-shrink: 0;
-}
-
-@media (max-width: 600px) {
-  .rsvp-item {
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--s-4);
-  }
-
-  .rsvp-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--s-3);
-  }
-
-  .rsvp-actions .btn {
-    width: 100%;
-  }
-}
 
 .act-close {
   background-color: var(--bg);
-  padding: clamp(56px, 9vw, 96px) var(--s-6) var(--s-12);
+  padding: clamp(72px, 10vw, 120px) var(--s-6) var(--s-12);
   text-align: center;
 }
 
@@ -1378,13 +1251,18 @@ body.is-scrolled .chrome {
   gap: var(--s-3);
 }
 
+.close-flourish {
+  color: var(--gold-deep);
+  margin-bottom: var(--s-3);
+}
+
 .close-date {
   font-family: var(--font-display);
   font-weight: 400;
   font-variant-numeric: tabular-nums;
   font-size: clamp(1.125rem, 2vw, 1.375rem);
   letter-spacing: 0.08em;
-  color: var(--gold);
+  color: var(--gold-deep);
 }
 
 .close-dua {
@@ -1392,15 +1270,24 @@ body.is-scrolled .chrome {
   font-weight: 400;
   font-size: clamp(2rem, 4.2vw, 2.75rem);
   line-height: 1.25;
-  color: var(--ink-primary);
+  color: var(--ink-body);
   margin-top: var(--s-2);
 }
 
-.close-hosts {
+.close-family {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.625rem, 3.4vw, 2.25rem);
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
+}
+
+.close-venue {
   font-family: var(--font-serif);
-  font-size: clamp(1.1875rem, 2vw, 1.375rem);
-  line-height: 1.55;
-  color: var(--ink-secondary);
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+  font-weight: 500;
+  color: var(--ink-muted);
 }
 
 .back-top {
@@ -1412,7 +1299,7 @@ body.is-scrolled .chrome {
   margin-top: var(--s-4);
   font-family: var(--font-serif);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink-muted);
   text-decoration: none;
   border-bottom: 1px solid transparent;
@@ -1420,7 +1307,7 @@ body.is-scrolled .chrome {
 }
 
 .back-top:hover {
-  color: var(--gold);
+  color: var(--ink-primary);
   border-bottom-color: var(--hairline);
 }
 
@@ -1442,9 +1329,9 @@ body.is-scrolled .chrome {
   padding: 0 var(--s-3);
   font-family: var(--font-serif);
   font-size: 13px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.02em;
-  color: rgba(215, 201, 179, 0.58);
+  color: rgba(75, 21, 38, 0.56);
   text-decoration: none;
   transition: color 0.25s ease;
 }
@@ -1456,7 +1343,7 @@ body.is-scrolled .chrome {
 }
 
 .klyro-link:hover {
-  color: var(--gold);
+  color: var(--ink-primary);
 }
 
 /* ==========================================================================
@@ -1485,21 +1372,6 @@ body.is-scrolled .chrome {
     scroll-behavior: auto;
   }
 
-  .door,
-  .gate,
-  .gate-center,
-  .chrome,
-  .seal-ring,
-  .seal-medallion,
-  .seal-cta,
-  .btn,
-  .music-btn,
-  .music-box-caption,
-  .js .reveal {
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-  }
-
   .act-hero,
   .act-ruksati,
   .canopy-sticky {
@@ -1515,10 +1387,23 @@ body.is-scrolled .chrome {
     display: none;
   }
 
+  .door,
+  .gate,
+  .gate-center,
+  .chrome,
+  .seal-ring,
+  .seal-medallion,
+  .seal-cta,
+  .btn,
+  .music-btn,
+  .js .reveal {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
   .hero-scene img,
   .hero-content,
-  .canopy-scene img,
-  .keepsake-object {
+  .canopy-scene img {
     transform: none !important;
     will-change: auto;
   }

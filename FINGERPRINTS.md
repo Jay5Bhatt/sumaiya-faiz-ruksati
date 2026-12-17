@@ -2,12 +2,11 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Project** | `sumaiya-faiz-wedding` (Dr. Sumaiya & Mo. Faiz · Ruksati) |
-| **Date** | `2026-12-16` |
-| **Page Grammar** | 6-Act Sacred Ceremonial Folio + 3D Courtyard Gate Prologue |
-| **Navigation** | Fixed 64px transparent-to-plum bar (`SF` monogram, 3 quiet text links, melody toggle) + 2px top gold `scroll-rail` |
-| **Hero Style** | Pinned `175svh` (`145svh` mobile) edge-to-edge painted palace dolly (`hero-palace.jpg`) with calm starry upper sky for antique-gold `Cinzel` display names |
-| **Act Shapes** | Pinned Dolly Hero -> Hairline Manuscript Folio (`stroke-draw`) -> Arch-Capped Typographic Spread (`stroke-draw`) -> Pinned Aperture Canopy -> Asymmetric Object-First Keepsake Split -> Hairline RSVP Ledger |
-| **Close** | Centered closing dua + hosts' names + quiet `Back to top` + minimal `Designed by klyrò` colophon |
-| **Signature Moves** | 3D split carved jaali gate reveal; pinned `data-sc-pin` palace/canopy runways; scroll-scrubbed `data-sc-draw` Mughal filigree SVG paths; radial-masked interactive music box keepsake |
-| **Divergence Check** | Zero shared skeleton with Claude's earlier flat vector silhouette build or generic cream/white boxed wedding SaaS templates |
+| **Project** | `sumaiya-faiz-wedding` (Dr. Sumaiya & Md. Faiz · Ruksati) |
+| **Date** | `2026-12-17` |
+| **Page Grammar** | 6-Act Sunlit Floral Editorial Folio + Split Ivory Courtyard Gate Prologue |
+| **Navigation** | Fixed 64px transparent-to-ivory bar (`SF` monogram, `Invitation` / `Ruksati` / `Countdown`, melody toggle) + 2px top burgundy `scroll-rail` |
+| **Hero Style** | Pinned `165svh` (`135svh` mobile) sunlit floral stationery dolly (`hero-floral.jpg`) with deep burgundy `Cinzel` display names |
+| **Act Shapes** | Pinned Floral Hero -> Hairline Manuscript Folio (`stroke-draw`) -> Arch-Capped Family Spread -> Pinned Botanical Venue Arch -> Royal Burgundy Boxed Countdown Band -> Airy Ivory Closing (`Attarwala Family`) |
+| **Close** | `"With love and duas,"` + **`Attarwala Family`** + `Aadil Bunglows, Bharuch` + minimal `Designed by klyrò` colophon |
+| **Signature Moves** | 3D split floral ivory gate reveal; pinned `data-sc-pin` sunlit floral runways; scroll-scrubbed `data-sc-draw` botanical filigree paths; drifting watercolor rose petals; instant-start flute playback |
